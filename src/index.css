@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-cream: #FFF8E7;
+  --color-cream-gold: #FEF3C7;
+  --color-mint: #D1FAE5;
+  --color-ice: #E0F2FE;
+  --color-marigold: #FBBF24;
+  --color-coral: #FB7185;
+  --color-ink: #111111;
+}
+
+@layer base {
+  html {
+    background-color: #FFF8E7;
+    color: #111111;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    scroll-padding-top: 96px;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  html.dark {
+    background-color: #16141C;
+    color: #FAF5E8;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FFF8E7;
+    background-image:
+      radial-gradient(rgba(17, 17, 17, 0.055) 1px, transparent 1px),
+      radial-gradient(rgba(251, 191, 36, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px, 34px 34px;
+    background-position: 0 0, 11px 11px;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  html.dark body {
+    background-color: #16141C;
+    color: #FAF5E8;
+    background-image:
+      radial-gradient(rgba(250, 245, 232, 0.05) 1px, transparent 1px),
+      radial-gradient(rgba(251, 191, 36, 0.07) 1px, transparent 1px);
+    background-size: 22px 22px, 34px 34px;
+    background-position: 0 0, 11px 11px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Fredoka", system-ui, sans-serif;
+    text-wrap: balance;
+  }
+}
+
+/* Neo-brutalist tactile helpers */
+.retro-card {
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0px #111111;
+}
+
+html.dark .retro-card {
+  border-color: #F4EFE2;
+  box-shadow: 4px 4px 0px #09080C;
+}
+
+.retro-card-lg {
+  border: 2px solid #111111;
+  box-shadow: 6px 6px 0px #111111;
+}
+
+html.dark .retro-card-lg {
+  border-color: #F4EFE2;
+  box-shadow: 6px 6px 0px #09080C;
+}
+
+.retro-btn {
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0px #111111;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark .retro-btn {
+  border-color: #F4EFE2;
+  box-shadow: 4px 4px 0px #09080C;
+}
+
+.retro-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #111111;
+}
+
+html.dark .retro-btn:hover {
+  box-shadow: 5px 5px 0px #09080C;
+}
+
+.retro-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px #111111;
+}
+
+html.dark .retro-btn:active {
+  box-shadow: 1px 1px 0px #09080C;
+}
+
+.retro-btn-sm {
+  border: 2px solid #111111;
+  box-shadow: 2px 2px 0px #111111;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark .retro-btn-sm {
+  border-color: #F4EFE2;
+  box-shadow: 2px 2px 0px #09080C;
+}
+
+.retro-btn-sm:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #111111;
+}
+
+html.dark .retro-btn-sm:hover {
+  box-shadow: 3px 3px 0px #09080C;
+}
+
+.retro-btn-sm:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #111111;
+}
+
+.retro-headline-outline {
+  -webkit-text-stroke: 2px #111111;
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0px #111111;
+}
+
+html.dark .retro-headline-outline {
+  -webkit-text-stroke: 2px #09080C;
+  text-shadow: 4px 4px 0px #09080C;
+}
+
+/* Marquee continuous ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Gentle float / bounce animations */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@keyframes gentle-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 5.5s ease-in-out infinite;
+}
+
+.animate-gentle-bob {
+  animation: gentle-bob 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .animate-gentle-float,
+  .animate-gentle-bob {
+    animation: none;
+  }
+  .retro-btn,
+  .retro-btn-sm {
+    transition: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

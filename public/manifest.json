@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "Bubu & Dudu ($BUBUDU)",
+  "short_name": "$BUBUDU",
+  "description": "Duo beruang paling bucin di Web3 — meme coin PWA 100% berbasis komunitas dengan 0% tax dan LP burned.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#FFF8E7",
+  "background_color": "#FFF8E7",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
